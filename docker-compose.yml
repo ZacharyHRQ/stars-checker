@@ -1,0 +1,11 @@
+services:
+  stars-checker:
+    build: .
+    container_name: stars-vacancy-checker
+    restart: unless-stopped
+    env_file:
+      - .env
+    # Uncomment to mount config for easy editing without rebuild
+    # volumes:
+    #   - ./config.py:/app/config.py:ro
+    shm_size: '2gb'  # Required for Chrome to work properly
